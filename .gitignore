@@ -11,6 +11,7 @@ __pycache__/
 htmlcov/
 *.log
 .env*
+!/.env.example
 *.env
 .streamlit/secrets.toml
 secrets.*

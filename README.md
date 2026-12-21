@@ -1,12 +1,12 @@
 # ML Model Selection Assistant
 
-Search 18 short, cited summaries of scikit-learn documentation for help choosing a model, preprocessing steps, or evaluation metrics.
+Search 18 cited summaries of scikit-learn documentation or ask NVIDIA Nemotron to suggest models, metrics and preprocessing based on the retrieved evidence.
 
-Try **Which metrics suit an imbalanced classification dataset?** The app returns Balanced accuracy, Class imbalance, and Accuracy, with a link to each source.
+Try **Which metrics suit an imbalanced classification dataset?** Local search returns Balanced accuracy, Class imbalance and Accuracy. Use the linked sources to check recommendations before comparing models on your data.
 
-## Run locally on Windows
+## Run locally
 
-Open PowerShell in the project folder. The current release was tested with Python 3.14.
+From the project folder in PowerShell, create a virtual environment and install the dependencies. Tested with Python 3.14.
 
 ```powershell
 python -m venv .venv
@@ -14,25 +14,33 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Enter a question and select **Find passages**. Search runs locally without an API key.
+**Find passages** works locally without an API key. **Generate Recommendations** sends your question and up to three matching summaries to NVIDIA. Leave out confidential information and personal data.
 
-## How search works
+## Enable recommendations privately
 
-The retriever combines each passage's topic, keywords, and text from [the knowledge base](data/passages.json). It builds a TF-IDF index of single words and word pairs, then ranks passages by cosine similarity to the question. Streamlit caches the index across searches.
+1. Sign in to the [NVIDIA API Catalog](https://build.nvidia.com/) and follow the [API quickstart](https://docs.api.nvidia.com/nim/docs/api-quickstart) to generate a key with access to [Nemotron 3.5 Super VL](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-super-vl-120b-a12b).
+2. If you do not already have a local configuration, run `Copy-Item .env.example .env` in the project directory.
+3. Open **.env** in your local editor. Enter the key after `NVIDIA_API_KEY=`, save and restart Streamlit. Keep the tracked template empty. Never share your key in chat, screenshots or Git.
+4. Alternatively, set the environment variable `NVIDIA_API_KEY` before starting the process or use a top-level Streamlit secret named `NVIDIA_API_KEY` in the secrets manager or local `.streamlit/secrets.toml`. Use one configuration method at a time. Git ignores both local secret files.
 
-Each query returns up to three positive-scoring passages. Similarity measures overlap in wording. A high score does not predict how well an algorithm will perform on your data. If a query has no matches, try a specific term such as “recall” or “feature scaling.”
+Free developer access is subject to [NVIDIA's terms and availability](https://docs.api.nvidia.com/nim/docs/product). Check your account for current limits before generating. Requests may be throttled. Wait before retrying a rate-limited request. Search remains available if access fails.
 
-## Run the tests
+## How retrieval-augmented generation works
+
+1. [retrieval.py](retrieval.py) indexes topics, keywords and text in [passages.json](data/passages.json) with TF-IDF unigrams and bigrams. Streamlit caches this index. Cosine similarity ranks up to three positive matches. Scores measure word overlap, so unrelated questions can still match. Blank or unmatched queries make no API call.
+2. [llm.py](llm.py) labels the passages [1] through [3] and sends their topics and text alongside the question through the official OpenAI Python SDK. The only model is `nvidia/nemotron-3.5-super-vl-120b-a12b` at `https://integrate.api.nvidia.com/v1`. Each explicit generation uses at most one [chat completion](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-super-vl-120b-a12b-infer), with a 45-second SDK timeout, a 1,000-token output cap and no automatic retries.
+3. The prompt requests only evidence-backed claims. An empty claim list signals insufficient evidence. Pydantic checks the response structure and the app rejects citations outside the retrieved set. These checks cannot establish that each claim follows from its source.
+4. [app.py](app.py) groups claims by section, links citation numbers to the original local source URLs, and keeps the latest result in session state across reruns. Expand **Retrieved documentation** to inspect the evidence. Final selection requires empirical evaluation on your dataset.
+
+## Run tests
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The four tests cover ranking, source links, empty results, and Streamlit interactions. The expected topic appeared in the top three for all eight example questions in [the test suite](tests/test_app.py). These examples are regression checks. A separate evaluation set would be needed to estimate performance on new questions.
+[Retrieval and interface tests](tests/test_app.py) cover eight example questions, ranking, citations and empty states. [Generation tests](tests/test_llm.py) intercept SDK HTTP requests and simulate success, insufficient evidence, invalid output, missing credentials, network failures, rate limits and reruns. No live API key or credits are required.
 
-## Project status
-
-Milestone 1 implements retrieval. The next milestone will use retrieved passages to generate recommendations with citations.
+For an optional live check, configure a key, generate once with the example above and compare each numbered claim with the corresponding passage. This uses your NVIDIA account and checks model access and hosted response compatibility.
 
 ## Attribution
 
