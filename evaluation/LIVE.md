@@ -15,7 +15,9 @@ The SVM row runs first. No case is evidence about a population rate.
 - O04 · Who directed the movie Random Forest of Dreams?
 - O08 · Which train should I take from London to Oxford?
 
-Only after approval, run `python -m evaluation.run_benchmark --live` from the project root.
+The approved batch is complete. For the original run, the command was
+`python -m evaluation.run_benchmark --live` from the project root.
+This now also requires `MODELLENS_MODE=development`.
 The command reads NVIDIA_API_KEY privately, uses only `nvidia/nemotron-3.5-super-vl-120b-a12b`,
 and calls the existing generator once per nonempty retrieval. Redirects and retries are disabled.
 The exclusive evaluation/private/started.lock reserves the whole batch before any request.

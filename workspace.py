@@ -24,7 +24,7 @@ def knowledge_base(passages):
     heading("Knowledge Base", "Browse the scikit-learn summaries used to ground recommendations.")
     with st.container(horizontal=True, vertical_alignment="bottom", key="filters"):
         term = st.text_input("Search documentation", key="query", placeholder="Search by keyword",
-                             icon=":material/search:").strip().casefold()
+                             max_chars=200, icon=":material/search:").strip().casefold()
         category = st.selectbox("Category", ["All topics", *GROUPS], key="category")
         st.button("Reset", key="reset_filters", on_click=reset_filters, icon=":material/restart_alt:")
     matches = [p for p in passages if
@@ -34,7 +34,7 @@ def knowledge_base(passages):
     with st.container(key="library", gap=None):
         for entry in matches:
             with st.expander(entry["topic"]):
-                st.write(entry["text"])
+                st.text(entry["text"])
                 st.markdown(f"[scikit-learn documentation ↗]({entry['url']})")
     if not matches:
         st.info("No passages match. Try another term or reset your filters.")
@@ -105,7 +105,7 @@ def pilot():
     st.html('<table class="runs"><thead><tr><th>Question</th><th>Time</th>'
             '<th>Supported</th><th>Result</th></tr></thead><tbody>' + rows + '</tbody></table>')
     st.warning("Both SVM runs attributed a model-specific claim to a general scaling passage. "
-               "The subsequent acronym filter has only been tested with mocks. It may discard valid "
+               "The later benchmark included one successful SVM retest. The acronym filter may discard valid "
                "paraphrases and cannot verify meaning.")
 
 
@@ -113,7 +113,9 @@ def about():
     heading("About ModelLens", "A machine learning model selection assistant built on public scikit-learn documentation.")
     st.write("Explore candidate models, metrics and preprocessing steps, then check each recommendation "
              "against the passages that informed it.")
-    st.html('<h2 class="section">How retrieval-augmented generation works</h2>')
+    st.write("Public Demo Mode runs local retrieval and pairs selected questions with prewritten "
+             "examples. Only Private Development Mode enables live generation.")
+    st.html('<h2 class="section">How private retrieval-augmented generation works</h2>')
     steps = ["User question", "TF-IDF retrieval", "Relevant documentation", "NVIDIA Nemotron",
              "Citation validation", "Recommendations"]
     st.html('<ol class="flow">' + "".join(f'<li>{step}</li>' for step in steps) + '</ol>')

@@ -64,7 +64,7 @@ class RetrievalTests(unittest.TestCase):
 class InterfaceTests(unittest.TestCase):
     def test_unrelated_generation_stays_local(self):
         app = Path(__file__).resolve().parents[1] / "app.py"
-        with patch("llm.generate") as generate:
+        with patch.dict("os.environ", MODELLENS_MODE="development"), patch("llm.generate") as generate:
             ui = AppTest.from_file(str(app), default_timeout=30).run()
             ui.text_area[0].set_value("What is the capital of France?")
             ui.button(key="generate").click().run()

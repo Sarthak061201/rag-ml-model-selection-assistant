@@ -121,7 +121,7 @@ class RecommendationTests(unittest.TestCase):
         app = Path(__file__).resolve().parents[1] / "app.py"
         ui = AppTest.from_file(str(app), default_timeout=30)
         ui.secrets["NVIDIA_API_KEY"] = "mock"
-        with patch.dict("os.environ", {"NVIDIA_API_KEY": ""}):
+        with patch.dict("os.environ", {"NVIDIA_API_KEY": "", "MODELLENS_MODE": "development"}):
             ui.run()
             ui.text_area[0].set_value(QUESTION)
             ui.button(key="generate").click().run()

@@ -12,7 +12,7 @@ from workspace import GROUPS, read_trials
 class WorkspaceTests(unittest.TestCase):
     def setUp(self):
         self.generate = self.enterContext(patch("llm.generate"))
-        self.enterContext(patch.dict("os.environ", {"NVIDIA_API_KEY": "mock"}))
+        self.enterContext(patch.dict("os.environ", {"NVIDIA_API_KEY": "mock", "MODELLENS_MODE": "development"}))
         self.ui = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
                                     default_timeout=30).run()
         self.assertFalse(self.ui.exception)
@@ -80,5 +80,5 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(self.markup().count('class="bar"'), 5)
         self.assertIn("retest", self.markup())
         self.assertTrue(any("1.05 ms" in m.value for m in self.ui.markdown))
-        self.assertIn("mocks", self.ui.warning[0].value)
+        self.assertIn("cannot verify meaning", self.ui.warning[0].value)
         self.generate.assert_not_called()

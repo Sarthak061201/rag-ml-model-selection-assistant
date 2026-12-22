@@ -1,96 +1,144 @@
 # ModelLens
 
-Search 18 cited summaries of scikit-learn documentation or ask NVIDIA Nemotron to suggest models, metrics and preprocessing based on the retrieved evidence.
+ModelLens helps students and practitioners choose a first model, metric or preprocessing step for a tabular ML problem. It searches 18 cited scikit-learn summaries and shows which passages support each example recommendation.
 
-## Workspace
+**Status** | Milestone 6 ready for manual deployment. Public Demo Mode runs without credentials. [Deployment guide](DEPLOYMENT.md) · [Benchmark report](evaluation/REPORT.md)
 
-- **Assistant** keeps your draft and latest result while you navigate in the same Streamlit session. Pick an example to fill the editor without calling NVIDIA. Clear removes the draft and result. Follow a numbered citation to its matching evidence, then expand the passage to inspect the source. The similarity bar shows cosine similarity to the question, not prediction accuracy.
-- **Knowledge Base** searches topic names, keywords and summaries. Combine a search with a category or use Reset to browse all passages.
-- **Evaluation** loads the [Milestone 5 benchmark](evaluation/REPORT.md) and keeps the [Milestone 3 pilot](EVALUATION.md) separate. Both pilot SVM runs had a citation issue.
-- **About** explains the retrieval pipeline, limitations, documentation and license.
+![ModelLens assistant with search and four example questions](docs/images/assistant.png)
 
-Navigation, filters and evidence expansion never initiate generation. A full browser refresh starts a new Streamlit session. There is no persistent question history.
+## What problem does it solve?
 
-Try **Which metrics suit an imbalanced classification dataset?** Local search returns Balanced accuracy, Class imbalance and Accuracy. Use the linked sources to check recommendations before comparing models on your data.
+A classifier can have high accuracy while missing nearly every rare case. Choosing a metric requires understanding which mistakes matter. ModelLens puts a short, relevant explanation next to its source so you can inspect the assumptions before comparing models on your data.
 
-## Run locally
+## Explore the application
 
-From the project folder in PowerShell, create a virtual environment and install the dependencies. Tested with Python 3.14.
+- **Assistant** accepts up to 2,000 characters. Try *Which metrics suit an imbalanced classification dataset?* Select **Find passages** to see balanced accuracy, class imbalance and accuracy. Expand a passage for the summary and original documentation.
+- **Public Demo Mode** runs TF-IDF search on the Streamlit server. Four fixed prompts have prewritten recommendations. Numbered citations follow the actual search ranking. Other questions return evidence only. No LLM requests are made.
+- **Knowledge Base** filters summaries by keyword and category. **Evaluation** displays saved results, failure cases and a separate pilot. **About** explains the private pipeline and attribution.
+- **Private Development Mode** adds an explicit generation button. Mode selection stays on the server. Providing a key alone cannot enable generation.
 
-```powershell
+The draft and latest result stay in Streamlit session state. **Clear** removes both. The application writes no question history. Avoid personal or confidential data.
+
+### Prewritten demonstration with live local retrieval
+
+![Prewritten class imbalance example with numbered evidence](docs/images/recommendation-demo.png)
+
+| Retrieved evidence | Knowledge Base |
+|---|---|
+| [![Expanded passage and cosine scores](docs/images/retrieved-evidence.png)](docs/images/retrieved-evidence.png) | [![Filtered documentation library](docs/images/knowledge-base.png)](docs/images/knowledge-base.png) |
+
+<details>
+<summary>Evaluation dashboard and mobile layout</summary>
+
+![Saved retrieval comparison](docs/images/evaluation.png)
+
+<img src="docs/images/mobile.png" alt="Assistant at a 390 pixel viewport" width="320">
+
+</details>
+
+## Architecture
+
+Python and Streamlit serve the interface. Scikit-learn builds the index. The optional private pipeline uses the OpenAI Python SDK with NVIDIA's endpoint and Pydantic for structured responses.
+
+```mermaid
+flowchart TD
+    A[Question] --> B[Validate length and trim whitespace]
+    C[18 cited summaries] --> D[Cached TF-IDF index]
+    B --> E[Cosine ranking]
+    D --> E
+    E -->|No positive score| F[No matching documentation]
+    E -->|Top 1 to 3| G[Show passages, scores and links]
+    G -->|Demo example only| H[Prewritten claims linked by topic]
+    G -->|Development and explicit request| I[NVIDIA Nemotron]
+    I --> J[Validate schema, citation range and acronyms]
+    J --> K[Show supported references or a warning]
+    L[Saved public reports] --> M[Evaluation dashboard]
+```
+
+### Retrieval methodology
+
+The [baseline](evaluation/run_benchmark.py) uses default unigram TF-IDF on titles and text. The [application retriever](retrieval.py) adds curated keywords, removes common and conversational stop words, normalizes selected variants and indexes unigrams and bigrams. Both rank by cosine similarity, keep positive scores and break ties in corpus order. Scores measure lexical overlap. They cannot predict model accuracy or establish relevance.
+
+## Benchmark results
+
+The [50 curated synthetic questions](evaluation/benchmark.json) include 40 answerable questions across six ML categories and 10 out-of-scope questions. Each answerable question contributes equally. Hit Rate@3 counts questions with at least one relevant passage. Recall@3 measures the fraction of labeled passages recovered per question.
+
+| Retrieval metric | Baseline | ModelLens |
+|---|---:|---:|
+| Hit Rate@1 | 57.5% | **75.0%** |
+| Hit Rate@3 | 92.5% | 90.0% |
+| Precision@3 | 38.33% | 39.17% |
+| Recall@3 | 87.5% | 87.5% |
+| MRR@3 | 0.7333 | 0.8250 |
+| nDCG@3 | 0.7504 | 0.8289 |
+
+ModelLens ranked a relevant passage first for 30 of 40 questions, up from 23. **Hit Rate@3 fell by 2.5 percentage points** (37 to 36 hits). The current retriever rejected five of ten unrelated prompts and missed one answerable question about distances and units entirely. The comparison changes multiple settings together.
+
+See the [saved metrics and input hashes](evaluation/results/benchmark_summary.json), [per-question rankings](evaluation/results/retrieval_results.json) and [failure analysis](evaluation/REPORT.md).
+
+## Install and run
+
+Use Python 3.14 (tested on 3.14.2). From the repository root, create and activate an isolated environment.
+
+```sh
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+# Linux or macOS shells use this instead
+# source .venv/bin/activate
 ```
 
-Open [localhost:8501](http://localhost:8501). **Find passages** works locally without an API key. **Generate recommendations** sends your question and up to three matching summaries to NVIDIA. Leave out confidential information and personal data.
-
-Run from the project root so Streamlit picks up the light theme in [.streamlit/config.toml](.streamlit/config.toml). [app_ui.py](app_ui.py) and [style.css](style.css) provide navigation and report styling. [workspace.py](workspace.py) contains the local reference pages. The interface uses system fonts and Streamlit's bundled Material icons. No frontend build step or separate server is required.
-
-## Enable recommendations privately
-
-1. Sign in to the [NVIDIA API Catalog](https://build.nvidia.com/) and follow the [API quickstart](https://docs.api.nvidia.com/nim/docs/api-quickstart) to generate a key with access to [Nemotron 3.5 Super VL](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-super-vl-120b-a12b).
-2. If you do not already have a local configuration, run `Copy-Item .env.example .env` in the project directory.
-3. Open **.env** in your local editor. Enter the key after `NVIDIA_API_KEY=`, save and restart Streamlit. Keep the tracked template empty. Never share your key in chat, screenshots or Git.
-4. Alternatively, set the environment variable `NVIDIA_API_KEY` before starting the process or use a top-level Streamlit secret named `NVIDIA_API_KEY` in the secrets manager or local `.streamlit/secrets.toml`. Use one configuration method at a time. Git ignores both local secret files.
-
-Free developer access is subject to [NVIDIA's terms and availability](https://docs.api.nvidia.com/nim/docs/product). Check your account for current limits before generating. Requests may be throttled. Wait before retrying a rate-limited request. Search remains available if access fails.
-
-## How retrieval-augmented generation works
-
-1. [retrieval.py](retrieval.py) indexes topics, keywords and text in [passages.json](data/passages.json) with TF-IDF unigrams and bigrams. Streamlit caches this index. Cosine similarity ranks up to three positive matches. Scores measure word overlap, so unrelated questions can still match. Blank or unmatched queries make no API call.
-2. [llm.py](llm.py) labels the passages [1] through [3] and sends their topics and text alongside the question through the official OpenAI Python SDK. The only model is `nvidia/nemotron-3.5-super-vl-120b-a12b` at `https://integrate.api.nvidia.com/v1`. Each explicit generation uses at most one [chat completion](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-super-vl-120b-a12b-infer), with a 45-second SDK timeout, a 1,000-token output cap and no automatic retries.
-3. The prompt requests only evidence-backed claims. An empty claim list signals insufficient evidence. Pydantic checks the response structure. The app rejects out-of-range citations and drops claims whose uppercase acronyms are absent from the cited topic and text. Check the linked passages for semantic support. See the [live evaluation](EVALUATION.md) for measured results and limitations.
-4. [app.py](app.py) groups claims by section, links citation numbers to the original local source URLs, and keeps the latest result in session state across reruns. Expand **Retrieved documentation** to inspect the evidence. Final selection requires empirical evaluation on your dataset.
-
-## Run tests
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```sh
+python -m pip install -r requirements.txt
+python -m pip check
+python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-[Retrieval and interface tests](tests/test_app.py) cover eight example questions, ranking, citations and empty states. [Generation tests](tests/test_llm.py) intercept SDK HTTP requests and simulate success, insufficient evidence, invalid output, missing credentials, network failures, rate limits and reruns. No live API key or credits are required.
+Open [localhost:8501](http://localhost:8501). No GPU, key or configuration file is required. Missing or unrecognized mode values default to demo. See [DEPLOYMENT.md](DEPLOYMENT.md) for free Community Cloud hosting.
 
-[Workspace tests](tests/test_workspace.py) check example selection, clearing, navigation, citation links, escaped output, documentation filters and evaluation totals with mocked generation.
+### Optional NVIDIA integration for private development
 
-## Reproduce the benchmark
+1. Check account access, terms and usage limits in the [NVIDIA API Catalog quickstart](https://docs.api.nvidia.com/nim/docs/api-quickstart). Hosted inference may consume credits.
+2. Set `MODELLENS_MODE=development` and `NVIDIA_API_KEY` in your private process environment. Alternatively, copy [.env.example](.env.example) to a new ignored `.env`, change the mode and supply the key privately. Process variables take precedence. A top-level local Streamlit secret is also supported for the key.
+3. Restart on localhost. Select **Generate recommendations** to send the question and up to three summaries to `nvidia/nemotron-3.5-super-vl-120b-a12b`. Never expose this mode on a public server. Anyone with app access could use the configured account.
+4. Restore `MODELLENS_MODE=demo` and restart to disable generation.
 
-With the dependencies installed and the environment active, run the full offline comparison from the repository root.
+Each generation uses one completion at most, a 45-second SDK timeout, a 1,000-token output cap and zero automatic retries. Empty retrievals stay local. Validation failures leave the evidence available. The [separate evaluation batch](evaluation/LIVE.md) has already run. Its private lock and review files must remain local.
 
-```powershell
+## Tests and reproduction
+
+With the environment active, run from the repository root.
+
+```sh
+python -m unittest discover -s tests -v
 python -m evaluation.run_benchmark
 ```
 
-No key, network connection or GPU is required. The runner validates [50 synthetic questions](evaluation/benchmark.json) with manually assigned passage titles, compares default unigram TF-IDF against the unchanged application retriever on the same titles and texts, then writes [ranked IDs](evaluation/results/retrieval_results.json), [aggregate metrics](evaluation/results/benchmark_summary.json) and a [report](evaluation/REPORT.md). The dashboard only reads saved results. Repeated runs should reproduce ranks with the same inputs and packages. Timings and run dates vary.
+The tests mock provider traffic. The offline benchmark rewrites the retrieval report, rankings and summary. Timing and dates can change. The dashboard reads saved files without running experiments.
 
-### Recorded v1.0 run · 22 December 2026
+## Repository layout
 
-Binary relevance was macro-averaged across 40 answerable questions in six ML categories. Precision always divides by three, including missing slots. Hit@3 needs one relevant result. Recall@3 measures the fraction of labeled sources found for each question.
+```text
+app.py, app_ui.py, workspace.py      Streamlit pages and session state
+settings.py, .env.example            Server mode and configuration template
+style.css, lens.svg, .streamlit/     Theme and local assets
+retrieval.py, llm.py                Search and private generation
+data/passages.json                  Cited knowledge base
+evaluation/                         Dataset, runners, dashboard and review notes
+  results/                          Rankings and public aggregate metrics
+tests/                              Offline unit and interface tests
+docs/images/                        Six screenshots of the public demo
+requirements.txt                    Pinned direct dependencies
+EVALUATION.md, DEPLOYMENT.md         Pilot and hosting instructions
+SCIKIT-LEARN-LICENSE.txt            Source attribution and terms
+```
 
-| Measure | Baseline | Current |
-|---|---:|---:|
-| Hit@1 | 57.50% | 75.00% |
-| Hit@3 | 92.50% | 90.00% |
-| Precision@3 | 38.33% | 39.17% |
-| Recall@3 | 87.50% | 87.50% |
-| MRR@3 | 0.7333 | 0.8250 |
-| nDCG@3 | 0.7504 | 0.8289 |
-| Mean / median / P95 (ms) | 0.3730 / 0.3510 / 0.5249 | 0.3958 / 0.3806 / 0.5451 |
+## Limitations and next steps
 
-The current configuration ranked a relevant passage first seven more times but found one fewer top-three hit. It rejected 5 of 10 unrelated prompts versus zero for baseline. It incorrectly rejected one answerable question about distance and units. Timing covers 20 warmed passes per system, excluding index construction and generation. These small corpus-specific samples measure retrieval only. Lexical collisions and sparse wording remain limitations.
+- This small, single-author benchmark is corpus-aware. Its scores measure retrieval on these questions only. Test vocabulary expansion and rejection thresholds on separate development data, then evaluate on independently labeled prompts.
+- A valid citation can still misrepresent a source. Both [early SVM trials](EVALUATION.md) showed attribution errors. In a later [ten-request sample](evaluation/results/live_summary.json), all 20 citation IDs were valid, yet preliminary assistant review found two unsupported claims. Human review is pending. A successful SVM retest cannot establish a general fix.
+- Expand coverage with reviewed passages and test claim-level grounding. Compare candidate models on held-out data before making a selection.
 
-### Optional generation review
+## Data sources and attribution
 
-Only after explicit approval, `python -m evaluation.run_benchmark --live` runs the [fixed sample and SVM regression check](evaluation/LIVE.md) once, with a 10-request ceiling including failures. Keep the private lock and review artifacts out of Git. After human review, `python -m evaluation.live` refreshes aggregate results offline. Valid citation IDs do not prove semantic support.
-
-The approved Milestone 5 batch returned 10 schema-valid responses in 10 attempts with mean attempt time 1.915 s. All 20 citation IDs were in range. Preliminary assistant review found support for 18 of 20 claims, including six of six on the SVM check. Human review remains pending. Two unrelated questions were rejected by the model after passing retrieval. A third abstention reflected missing evidence for an answerable question.
-
-### Suggested résumé bullets
-
-- Built a reproducible TF-IDF benchmark with 50 manually labeled synthetic queries covering six ML categories and 10 unrelated prompts.
-- Compared two retrieval configurations on 40 answerable questions, measuring 75.0% versus 57.5% Hit@1 and documenting a 2.5-point decline in Hit@3.
-- Profiled 800 warmed searches per configuration and measured 0.545 ms P95 retrieval latency for the 18-passage ModelLens index on the benchmark machine.
-
-## Attribution
-
-The summaries draw on the [scikit-learn user guide](https://scikit-learn.org/stable/user_guide.html) by the scikit-learn developers. Each passage links to its source. See the [BSD 3-Clause license](SCIKIT-LEARN-LICENSE.txt).
+The [knowledge base](data/passages.json) summarizes the [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html) by the scikit-learn developers. Each passage includes its source URL. The [BSD 3-Clause notice](SCIKIT-LEARN-LICENSE.txt) applies to that material. The benchmark uses synthetic questions. No license has been assigned to the original ModelLens code.

@@ -51,7 +51,7 @@
 .st-key-actions { border-top:1px solid #edf0ed; padding-top:12px; gap:10px }
 .st-key-clear { margin-right:auto; color:var(--dim) }
 .st-key-actions button { min-height:40px; padding:8px 14px }
-.st-key-search button { background:#fff; border-color:var(--line) }
+.st-key-search [data-testid=stBaseButton-secondary] { background:#fff; border-color:var(--line) }
 .st-key-examples { margin-top:22px }
 .st-key-examples h2.section { padding-bottom:12px }
 .st-key-examples button { min-height:56px; padding:12px 4px; border-radius:0; border-bottom:1px solid var(--line); color:#29392e }

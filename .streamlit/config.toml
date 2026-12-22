@@ -12,6 +12,7 @@ backgroundColor = "#F0F2EE"
 
 [client]
 toolbarMode = "minimal"
+showErrorDetails = "none"
 
 [browser]
 gatherUsageStats = false

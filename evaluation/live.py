@@ -1,14 +1,13 @@
 """One explicitly authorized batch. Never import from the dashboard."""
 import json
 import logging
-import os
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
 
-from dotenv import dotenv_values
 import llm
 from retrieval import Retriever
+from settings import development_enabled, setting
 
 ROOT = Path(__file__).parent
 SAMPLE = ("C02", "R07", "M03", "P04", "V03", "I04", "M01", "O04", "O08")
@@ -120,8 +119,9 @@ def run(rows):
     logging.disable(logging.CRITICAL)
     if not (ROOT / "results/benchmark_summary.json").exists():
         raise SystemExit("Run the offline benchmark first.")
-    key = (os.getenv("NVIDIA_API_KEY") or
-           dotenv_values(ROOT.parent / ".env", interpolate=False).get("NVIDIA_API_KEY") or "").strip()
+    if not development_enabled():
+        raise SystemExit("Live evaluation requires private development mode.")
+    key = (setting("NVIDIA_API_KEY") or "").strip()
     if not key:
         raise SystemExit("NVIDIA_API_KEY is missing.")
     collect(rows, key, ROOT / "private")

@@ -23,7 +23,7 @@ def navigate(name):
     st.session_state.page = name
 
 
-def navigation():
+def navigation(development):
     active = st.session_state.setdefault("page", "Assistant")
     with st.sidebar:
         st.html('<div class="brand"><span class="lens" aria-hidden="true"></span>ModelLens</div>')
@@ -33,7 +33,9 @@ def navigation():
                           type="primary" if name == active else "tertiary",
                           width="stretch", on_click=navigate, args=(name,))
         with st.container(key="footer", gap="small"):
-            st.html(f'<div class="model">Configured model<code>{escape(llm.MODEL)}</code></div>')
+            mode = "Private Development Mode" if development else "Public Demo Mode"
+            engine = llm.MODEL if development else "Local TF-IDF search"
+            st.html(f'<div class="model">{mode}<code>{escape(engine)}</code></div>')
             st.markdown(f"[:material/open_in_new: GitHub repository]({REPO})")
     return active
 
@@ -42,8 +44,9 @@ def heading(title, subtitle):
     st.html(f'<header class="page"><h1>{escape(title)}</h1><p>{escape(subtitle)}</p></header>')
 
 
-def recommendations(claims, results):
-    st.html('<h2 class="section">Recommendations</h2>')
+def recommendations(claims, results, *, demo):
+    title = "Prewritten demo recommendations" if demo else "Recommendations"
+    st.html(f'<h2 class="section">{title}</h2>')
     for section, title in SECTIONS.items():
         items = [item for item in claims if item.section == section]
         if not items:
@@ -71,7 +74,7 @@ def evidence(results):
             st.html(f'<div class="score"><div aria-hidden="true"><i style="width:{score:.3%}">'
                     f'</i></div>{score:.3f}</div>')
             with st.expander("View passage"):
-                st.write(result["text"])
+                st.text(result["text"])
                 st.markdown(f"[{rank}] [scikit-learn documentation ↗]({result['url']})")
 
 

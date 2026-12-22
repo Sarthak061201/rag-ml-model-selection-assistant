@@ -12,7 +12,7 @@ from time import perf_counter
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from retrieval import DATA, Retriever
-from .metrics import NAMES, latency, macro, score, scope
+from .metrics import latency, macro, score, scope
 
 ROOT = Path(__file__).parent
 BENCH = ROOT / "benchmark.json"
