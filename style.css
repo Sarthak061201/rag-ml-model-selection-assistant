@@ -1,0 +1,124 @@
+/* Stable Streamlit test IDs and explicitly keyed containers only. */
+:root { --ink:#17211b; --dim:#58665d; --line:#dce2db; --accent:#176b4a; --mono:Consolas, monospace }
+.stApp, .stApp :is(p,h1,h2,h3,button,textarea,input,summary,table) {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+.stApp [data-testid=stHeader] { background:transparent; height:3rem; pointer-events:none }
+[data-testid=stHeader] button { pointer-events:auto }
+.stMainBlockContainer { max-width:1120px; padding:clamp(48px,7vh,80px) clamp(32px,5vw,80px) 64px }
+.stApp .page { margin-bottom:12px }
+.stApp [data-testid=stHtml] :is(h1,h2,h3) { margin:0; line-height:1.3 }
+.stApp [data-testid=stCaptionContainer], .stApp [data-testid=stCaptionContainer] p { opacity:1 }
+.stApp .page h1 { font-size:29px; font-weight:650; letter-spacing:-1px; padding:0 0 8px }
+.stApp .page p { color:var(--dim); margin:0; font-size:16px }
+.stApp h2.section { padding:0; font-size:18px; font-weight:620; letter-spacing:-.4px }
+.stApp h3, .stApp h3.report { font-size:16px; font-weight:620; padding:0 }
+.stApp h3.report { padding-top:16px; border-top:1px solid var(--line) }
+.stApp [data-testid=stCaptionContainer] p { color:var(--dim); font-size:13px }
+.stApp button { transition:background-color .16s, color .16s, border-color .16s }
+.stApp button p { font-weight:500; font-size:14px }
+.stApp :is(button,summary,a):focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.st-key-generate [data-testid=stBaseButton-primary]:hover { background:#105338; color:white }
+.stApp a { color:var(--accent); text-underline-offset:3px }
+.stApp .stSidebar { border-right:1px solid var(--line); min-width:246px; max-width:268px }
+.stSidebar [data-testid=stSidebarHeader] { height:52px; padding:12px 0 }
+.stSidebar [data-testid=stSidebarCollapseButton] { opacity:1; visibility:visible }
+.stSidebar [data-testid=stSidebarContent] { padding:0 16px }
+.stSidebar [data-testid=stSidebarUserContent] { padding:0 0 24px }
+[data-testid=stSidebarUserContent] > div > [data-testid=stVerticalBlock] { min-height:calc(100dvh - 84px) }
+[data-testid=stLayoutWrapper]:has(> .st-key-footer) { margin-top:auto }
+.brand { display:flex; gap:10px; align-items:center; padding:0 10px 22px; font-size:21px; letter-spacing:-.8px; font-weight:650 }
+.lens { width:7px; height:7px; position:relative; margin:14px; border-radius:50%; background:var(--accent); transform:rotate(-35deg) }
+.lens::before,.lens::after { content:""; position:absolute; width:24px; height:24px; border:2.5px solid var(--accent); border-radius:50%; top:-8.5px; left:-14px; box-sizing:border-box }
+.lens::after { left:-3px }
+.stApp :is(.st-key-navigation,.st-key-examples) button :is(div,span[data-has-shortcut]) { justify-content:flex-start; text-align:left; gap:12px }
+.stApp :is(.st-key-navigation,.st-key-examples) button [data-testid=stIconMaterial] { font-size:20px }
+.st-key-navigation button, .st-key-examples button { justify-content:flex-start; gap:12px; text-align:left; border:none; padding:10px 14px; min-height:44px }
+.st-key-navigation button { margin-bottom:4px; color:#405047 }
+.stApp .st-key-navigation [data-testid=stBaseButton-primary] { color:#105338; background:#dcebe1 }
+.st-key-navigation button:hover, .st-key-examples button:hover { background:#e5ece5; color:#105338 }
+.st-key-footer { margin-top:auto; padding:20px 10px 0; border-top:1px solid var(--line) }
+.model { font-size:13px; color:var(--dim) }
+.model code, .bar code { display:block; background:none; color:var(--ink); padding:6px 0; font:13px/1.5 var(--mono); overflow-wrap:anywhere }
+.st-key-footer a { font-size:14px; text-decoration:none; color:var(--dim) }
+.st-key-composer { background:white; border:1px solid #cbd4cc; border-radius:10px; padding:6px 16px 14px; box-shadow:0 2px 4px #16281906 }
+.st-key-composer:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px #176b4a15 }
+.st-key-composer [data-testid=stTextAreaRootElement], .st-key-composer textarea { border:none; background:white; box-shadow:none }
+.count { text-align:right; font:12px var(--mono); color:var(--dim); padding:0 4px 10px }
+.st-key-composer:has(textarea:focus) .count { visibility:hidden }
+.st-key-composer textarea { font-size:16px; line-height:1.6; padding:12px 4px; resize:none }
+.st-key-composer textarea::placeholder { color:#69766f }
+.st-key-actions { border-top:1px solid #edf0ed; padding-top:12px; gap:10px }
+.st-key-clear { margin-right:auto; color:var(--dim) }
+.st-key-actions button { min-height:40px; padding:8px 14px }
+.st-key-search button { background:#fff; border-color:var(--line) }
+.st-key-examples { margin-top:22px }
+.st-key-examples h2.section { padding-bottom:12px }
+.st-key-examples button { min-height:56px; padding:12px 4px; border-radius:0; border-bottom:1px solid var(--line); color:#29392e }
+.st-key-examples button p { font-size:15px; font-weight:450 }
+.st-key-examples button span[data-testid=stIconMaterial] { color:var(--accent) }
+.st-key-examples button::after { content:"↗"; margin-left:auto; font-size:19px; color:var(--dim); padding-right:8px }
+.st-key-analysis { margin-top:20px }
+.stApp .claim { line-height:1.65; margin:0; font-size:15px; overflow-wrap:anywhere; text-wrap:pretty }
+.claim a { font:600 14px var(--mono); text-decoration:none }
+[class*="st-key-source_"] { border-top:1px solid var(--line); padding-top:16px }
+.stApp h3:target { background:#dcebe1 }
+.score { display:flex; gap:14px; align-items:center; font:13px var(--mono); color:var(--dim) }
+.score div { flex:1; background:#dfe7df; border-radius:3px }
+.score i { display:block; height:5px; background:#438263; border-radius:3px }
+.stApp [data-testid=stExpander] details { border:0; border-radius:0 }
+.stApp [data-testid=stExpander] summary { min-height:44px; padding:8px 0; color:var(--accent) }
+.st-key-library [data-testid=stExpander] summary { min-height:50px; border-radius:0; border-bottom:1px solid var(--line); color:var(--ink) }
+.st-key-library summary p { font-weight:500 }
+.stats { display:flex; flex-wrap:wrap; gap:16px; padding:18px 0; border-block:1px solid var(--line); color:var(--dim); font-size:14px }
+.stats div { flex:1; border-left:1px solid var(--line); padding-left:16px }
+.stats div:first-child { border:0; padding-left:0 }
+.stats strong { display:block; font:600 23px var(--mono); color:var(--ink); padding-top:6px }
+.chart { padding:22px; background:white; border:1px solid var(--line); border-radius:8px }
+.bar { display:grid; grid-template-columns:160px 1fr 70px; align-items:center; gap:12px; font-size:14px; margin-top:8px }
+.bar div { background:#f0f3ef }
+.bar i { display:block; height:12px; background:#498369; border-radius:2px }
+.bar code { text-align:right }
+.stApp .runs { width:100%; font-size:14px; border-collapse:collapse }
+.stApp .runs :is(th,td) { border:none; border-bottom:1px solid var(--line); text-align:left; padding:12px 8px; vertical-align:top }
+.runs summary { cursor:pointer; font-size:14px }
+.runs td:not(:first-child) { white-space:nowrap; font-family:var(--mono) }
+.pass { color:#24734d } .fail { color:#b42318 }
+.flow { display:flex; list-style:none; padding:16px 0; align-items:center; gap:18px; margin:0 }
+.flow li { flex:1; position:relative; text-align:center; font-size:14px; color:#105338; font-weight:550 }
+.flow li+li::before { content:"→"; position:absolute; left:-16px; top:calc(50% - 11px) }
+@media(max-width:1100px) {
+  .st-key-analysis [data-testid=stHorizontalBlock] { flex-direction:column }
+  .st-key-analysis [data-testid=stColumn] { width:100%; flex:1 1 auto }
+  .flow { flex-direction:column; align-items:flex-start }
+  .flow li+li::before { content:"↓"; left:0; top:-20px }
+}
+@media(max-width:760px) {
+  .stApp [data-testid=stHeader] { background:#f8f9f7; height:56px; border-bottom:1px solid var(--line) }
+  .stApp [data-testid=stHeader]::after { content:"ModelLens"; font-weight:600; position:absolute; top:16px; left:58px }
+  .stMain { padding-top:56px; scroll-padding-top:64px }
+  .stMainBlockContainer { padding:24px 18px 48px }
+  .stApp .page h1 { font-size:25px }
+  .stApp .page p { font-size:15px }
+  .st-key-composer { padding:4px 10px 10px }
+  .st-key-actions { gap:6px }
+  .st-key-filters > .st-key-query { flex-basis:100% }
+  .st-key-filters button, .st-key-filters input { min-height:44px }
+  .st-key-actions button { min-height:44px; padding:6px 10px }
+  .st-key-actions > .st-key-generate { flex:1 0 100%!important; max-width:100%!important }
+  .st-key-generate, .st-key-generate .stButton, .st-key-generate button { width:100%!important; max-width:100%!important }
+  .st-key-examples { margin-top:8px }
+  .stats div { flex:1 1 35%; padding-left:0; border:0 }
+  .chart { padding:14px }
+  .bar { grid-template-columns:1fr 64px; gap:4px }
+  .bar span { grid-column:1/-1 }
+  .runs :is(thead,tbody,tr) { display:block }
+  .runs thead { position:absolute; clip-path:inset(100%) }
+  .runs tr { border-bottom:1px solid var(--line); padding:10px 0 }
+  .stApp .runs td { display:inline-block; padding:6px 10px 6px 0; border:none }
+  .runs td:first-child { width:100% }
+  .runs td:nth-child(3)::before { content:"Supported " }
+}
+@media(prefers-reduced-motion:reduce) {
+  .stApp *, .stApp *::before { transition:none!important; animation:none!important; scroll-behavior:auto!important }
+}

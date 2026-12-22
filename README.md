@@ -1,6 +1,15 @@
-# ML Model Selection Assistant
+# ModelLens
 
 Search 18 cited summaries of scikit-learn documentation or ask NVIDIA Nemotron to suggest models, metrics and preprocessing based on the retrieved evidence.
+
+## Workspace
+
+- **Assistant** keeps your draft and latest result while you navigate in the same Streamlit session. Pick an example to fill the editor without calling NVIDIA. Clear removes the draft and result. Follow a numbered citation to its matching evidence, then expand the passage to inspect the source. The similarity bar shows cosine similarity to the question, not prediction accuracy.
+- **Knowledge Base** searches topic names, keywords and summaries. Combine a search with a category or use Reset to browse all passages.
+- **Evaluation** reads [the measured Milestone 3 results](EVALUATION.md) locally. The chart includes the SVM retest. The local rejection is reported separately. Both SVM runs had a citation issue and the subsequent filter has only been tested with mocks.
+- **About** explains the retrieval pipeline, limitations, documentation and license.
+
+Navigation, filters and evidence expansion never initiate generation. A full browser refresh starts a new Streamlit session. There is no persistent question history.
 
 Try **Which metrics suit an imbalanced classification dataset?** Local search returns Balanced accuracy, Class imbalance and Accuracy. Use the linked sources to check recommendations before comparing models on your data.
 
@@ -14,7 +23,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-**Find passages** works locally without an API key. **Generate Recommendations** sends your question and up to three matching summaries to NVIDIA. Leave out confidential information and personal data.
+Open [localhost:8501](http://localhost:8501). **Find passages** works locally without an API key. **Generate recommendations** sends your question and up to three matching summaries to NVIDIA. Leave out confidential information and personal data.
+
+Run from the project root so Streamlit picks up the light theme in [.streamlit/config.toml](.streamlit/config.toml). [app_ui.py](app_ui.py) and [style.css](style.css) provide navigation and report styling. [workspace.py](workspace.py) contains the local reference pages. The interface uses system fonts and Streamlit's bundled Material icons. No frontend build step or separate server is required.
 
 ## Enable recommendations privately
 
@@ -40,7 +51,7 @@ Free developer access is subject to [NVIDIA's terms and availability](https://do
 
 [Retrieval and interface tests](tests/test_app.py) cover eight example questions, ranking, citations and empty states. [Generation tests](tests/test_llm.py) intercept SDK HTTP requests and simulate success, insufficient evidence, invalid output, missing credentials, network failures, rate limits and reruns. No live API key or credits are required.
 
-For an optional live check, configure a key, generate once with the example above and compare each numbered claim with the corresponding passage. This uses your NVIDIA account and checks model access and hosted response compatibility.
+[Workspace tests](tests/test_workspace.py) check example selection, clearing, navigation, citation links, escaped output, documentation filters and evaluation totals with mocked generation.
 
 ## Attribution
 

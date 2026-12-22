@@ -67,20 +67,20 @@ class InterfaceTests(unittest.TestCase):
         with patch("llm.generate") as generate:
             ui = AppTest.from_file(str(app), default_timeout=30).run()
             ui.text_area[0].set_value("What is the capital of France?")
-            ui.button[1].click().run()
+            ui.button(key="generate").click().run()
             self.assertIn("No matching ML documentation", ui.info[0].value)
             generate.assert_not_called()
 
     def test_search_and_empty_states(self):
         app = Path(__file__).resolve().parents[1] / "app.py"
         ui = AppTest.from_file(str(app), default_timeout=30).run()
-        ui.button[0].click().run()
+        ui.button(key="search").click().run()
         self.assertEqual(len(ui.warning), 1)
         ui.text_area[0].set_value("xyzzy")
-        ui.button[0].click().run()
+        ui.button(key="search").click().run()
         self.assertEqual(len(ui.info), 1)
         ui.text_area[0].set_value(EXAMPLES[2][0])
-        ui.button[0].click().run()
+        ui.button(key="search").click().run()
         self.assertFalse(ui.exception)
         self.assertEqual(len(ui.subheader), 3)
         links = [m for m in ui.markdown if "https://scikit-learn.org/" in m.value]

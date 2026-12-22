@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -123,16 +124,18 @@ class RecommendationTests(unittest.TestCase):
         with patch.dict("os.environ", {"NVIDIA_API_KEY": ""}):
             ui.run()
             ui.text_area[0].set_value(QUESTION)
-            ui.button[1].click().run()
+            ui.button(key="generate").click().run()
             ui.run()
             self.assertFalse(ui.exception)
             self.send.assert_called_once()
-            self.assertTrue(any("balanced accuracy. [1]" in t.value for t in ui.text))
+            self.assertTrue(any("balanced accuracy. [1]" in re.sub("<[^>]*>", "", t.value).replace("&nbsp;", " ")
+                                for t in ui.get("html")))
             self.assertTrue(any(self.passages[0]["url"] in m.value and "[1]" in m.value
                                 for m in ui.markdown))
             self.reply("private diagnostic", 429)
-            ui.button[1].click().run()
+            ui.button(key="generate").click().run()
             self.assertIn("rate limit", ui.warning[0].value)
             self.assertEqual(len(ui.subheader), 3)
             self.assertFalse(ui.exception)
-            self.assertFalse(any("balanced accuracy. [1]" in t.value for t in ui.text))
+            self.assertFalse(any("balanced accuracy. [1]" in re.sub("<[^>]*>", "", t.value).replace("&nbsp;", " ")
+                                for t in ui.get("html")))
