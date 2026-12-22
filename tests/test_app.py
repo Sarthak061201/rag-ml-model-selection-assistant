@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -41,12 +42,35 @@ class RetrievalTests(unittest.TestCase):
             self.assertTrue(passage["text"].strip())
             self.assertTrue(passage["url"].startswith("https://scikit-learn.org/stable/"))
 
+    def test_algorithm_search(self):
+        topics = [p["topic"] for p in self.retriever.search("Regression algorithms for sales")]
+        self.assertIn("Linear regression", topics)
+        self.assertTrue({"Decision trees", "Random forest", "K-nearest neighbors"} & set(topics))
+
+    def test_scaling_variants(self):
+        for verb in ("normalize", "normalise"):
+            topics = [p["topic"] for p in self.retriever.search(f"{verb} features for SVM")]
+            self.assertIn("Feature scaling", topics)
+            self.assertNotIn("Linear regression", topics)
+
+    def test_incidental_words(self):
+        self.assertEqual(self.retriever.search("Which telescope should I consider using?"), [])
+
     def test_no_matches(self):
         for query in ["", "  ", "the and", "xyzzy"]:
             self.assertEqual(self.retriever.search(query), [])
 
 
 class InterfaceTests(unittest.TestCase):
+    def test_unrelated_generation_stays_local(self):
+        app = Path(__file__).resolve().parents[1] / "app.py"
+        with patch("llm.generate") as generate:
+            ui = AppTest.from_file(str(app), default_timeout=30).run()
+            ui.text_area[0].set_value("What is the capital of France?")
+            ui.button[1].click().run()
+            self.assertIn("No matching ML documentation", ui.info[0].value)
+            generate.assert_not_called()
+
     def test_search_and_empty_states(self):
         app = Path(__file__).resolve().parents[1] / "app.py"
         ui = AppTest.from_file(str(app), default_timeout=30).run()

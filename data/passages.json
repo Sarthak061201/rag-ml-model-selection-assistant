@@ -2,37 +2,37 @@
   {
     "topic": "Logistic regression",
     "url": "https://scikit-learn.org/stable/modules/linear_model.html",
-    "keywords": "binary classification yes no churn spam classifier probabilities",
+    "keywords": "binary classification algorithm yes no churn spam classifier probabilities",
     "text": "Despite its name, logistic regression predicts classes. Try LogisticRegression as a baseline for binary or multiclass classification when a linear decision boundary is plausible. Use predict_proba to get estimated class probabilities."
   },
   {
     "topic": "Decision trees",
     "url": "https://scikit-learn.org/stable/modules/tree.html",
-    "keywords": "interpretable rules tabular classification regression nonlinear explain",
+    "keywords": "interpretable rules tabular classification algorithm regression algorithm nonlinear explain",
     "text": "A decision tree predicts a class or continuous numeric value by following feature thresholds. A shallow tree makes the rules easy to inspect. Limit max_depth or increase min_samples_leaf to reduce overfitting. Trees usually need no feature scaling."
   },
   {
     "topic": "Random forest",
     "url": "https://scikit-learn.org/stable/modules/ensemble.html",
-    "keywords": "ensemble tabular classification regression nonlinear trees overfitting",
+    "keywords": "ensemble tabular classification algorithm regression algorithm nonlinear trees overfitting",
     "text": "A random forest combines many randomized decision trees. Compare it with a single tree when feature interactions matter. RandomForestClassifier averages class probabilities and RandomForestRegressor averages predictions for a continuous target. Limit tree depth to save memory."
   },
   {
     "topic": "Support vector machines",
     "url": "https://scikit-learn.org/stable/modules/svm.html",
-    "keywords": "SVM SVC classification high dimensional sparse features scaling",
+    "keywords": "SVM SVC classification algorithm high dimensional sparse features scaling",
     "text": "Support vector machines can work well with many features and relatively few samples. Compare a linear SVM with an RBF kernel for nonlinear boundaries. Scale features first and tune C with validation. Kernel SVC can be costly on large datasets."
   },
   {
     "topic": "K-nearest neighbors",
     "url": "https://scikit-learn.org/stable/modules/neighbors.html",
-    "keywords": "KNN scale features classification regression distance similar examples nearest neighbours",
+    "keywords": "KNN scale features classification algorithm regression algorithm distance similar examples nearest neighbours",
     "text": "K-nearest neighbors uses nearby training examples to vote for a class or average a numeric target. Choose k by validation. Smaller neighborhoods can fit noise. Distance weighting gives closer examples more influence."
   },
   {
     "topic": "Linear regression",
     "url": "https://scikit-learn.org/stable/modules/linear_model.html",
-    "keywords": "continuous numeric target predict house prices sales prediction baseline",
+    "keywords": "regression algorithm continuous numeric target predict house prices sales prediction baseline",
     "text": "Use LinearRegression to predict a continuous value when the relationship between features and target is approximately linear. It fits coefficients by minimizing the sum of squared residuals. Strongly correlated features can make individual coefficients unstable."
   },
   {
@@ -98,7 +98,7 @@
   {
     "topic": "Preprocessing pipeline",
     "url": "https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html",
-    "keywords": "cross-validation data leakage scaling training test split",
+    "keywords": "cross-validation data leakage scaling features normalization standardization training test split",
     "text": "Combine preprocessing and the estimator in a Pipeline before cross-validation. Each fold then fits transformations on its training portion and applies them to validation data. This prevents validation statistics leaking into training."
   },
   {

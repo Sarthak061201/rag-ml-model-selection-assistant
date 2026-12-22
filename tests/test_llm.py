@@ -70,6 +70,38 @@ class RecommendationTests(unittest.TestCase):
             with self.assertRaises(llm.RecommendationError):
                 self.generate()
 
+    def test_wrong_source_for_acronym(self):
+        for term in ("SVM", "SVMs"):
+            misplaced = CLAIM | {"text": f"Evaluate {term} on the test split."}
+            self.reply(json.dumps({"claims": [misplaced, CLAIM]}))
+            self.assertEqual([c.model_dump() for c in self.generate()], [CLAIM])
+            self.reply(json.dumps({"claims": [misplaced]}))
+            self.assertEqual(self.generate(), [])
+
+    def test_supported_acronym(self):
+        self.reply(json.dumps({"claims": [CLAIM | {"text": "Compare MAE and MSE."}]}))
+        results = Retriever().search("regression metrics MAE MSE")
+        self.assertEqual(len(llm.generate("Compare metrics", results, "mock")), 1)
+
+    def test_output_limits(self):
+        self.reply(json.dumps({"claims": [CLAIM] * 9}))
+        with self.assertRaisesRegex(llm.RecommendationError, "Too many"):
+            self.generate()
+        self.send.return_value = httpx.Response(
+            200, request=httpx.Request("POST", llm.BASE_URL),
+            json={"choices": [{"finish_reason": "length",
+                               "message": {"role": "assistant", "content": "{"}}]},
+        )
+        with self.assertRaisesRegex(llm.RecommendationError, "output limit"):
+            self.generate()
+
+    def test_request_errors(self):
+        for status, message in [(400, "parameters"), (422, "parameters"), (404, "endpoint")]:
+            self.reply("private diagnostic", status)
+            with self.assertRaisesRegex(llm.RecommendationError, message) as caught:
+                self.generate()
+            self.assertNotIn("private diagnostic", str(caught.exception))
+
     def test_api_failures(self):
         for status, message in [(401, "key"), (403, "access"), (429, "rate limit"), (500, "unavailable")]:
             self.reply("private diagnostic", status)

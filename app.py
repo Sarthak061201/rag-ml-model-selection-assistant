@@ -83,7 +83,7 @@ if state:
     if not state["question"]:
         st.warning("Enter a question to start your search.")
     elif not results:
-        st.info("No matching terms. Try a model name or a term like classification or scaling.")
+        st.info("No matching ML documentation. Ask about model selection, metrics or preprocessing.")
     else:
         if state["error"]:
             st.warning(state["error"])
