@@ -5,6 +5,7 @@ from html import escape
 import streamlit as st
 
 from app_ui import REPO, ROOT, heading, license_info
+from evaluation.dashboard import benchmark
 
 GROUPS = {
     "Algorithms": {"Logistic regression", "Linear regression", "Decision trees", "Random forest",
@@ -68,7 +69,16 @@ def latency_chart(hosted):
 
 
 def evaluation():
-    heading("Evaluation", "Milestone 3 · Manual grounding review and measured response times.")
+    heading("Evaluation", "Retrieval quality, response times and citation review.")
+    benchmark(ROOT / "evaluation")
+    with st.expander("Milestone 3 · Preliminary live evaluation"):
+        try:
+            pilot()
+        except (OSError, ValueError, StopIteration, ZeroDivisionError):
+            st.info("The original pilot report is unavailable.")
+
+
+def pilot():
     trials = read_trials()
     original = [t for t in trials if "(retest)" not in t.question]
     hosted = [t for t in trials if t.elapsed.endswith(" s")]

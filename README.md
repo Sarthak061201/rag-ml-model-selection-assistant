@@ -6,7 +6,7 @@ Search 18 cited summaries of scikit-learn documentation or ask NVIDIA Nemotron t
 
 - **Assistant** keeps your draft and latest result while you navigate in the same Streamlit session. Pick an example to fill the editor without calling NVIDIA. Clear removes the draft and result. Follow a numbered citation to its matching evidence, then expand the passage to inspect the source. The similarity bar shows cosine similarity to the question, not prediction accuracy.
 - **Knowledge Base** searches topic names, keywords and summaries. Combine a search with a category or use Reset to browse all passages.
-- **Evaluation** reads [the measured Milestone 3 results](EVALUATION.md) locally. The chart includes the SVM retest. The local rejection is reported separately. Both SVM runs had a citation issue and the subsequent filter has only been tested with mocks.
+- **Evaluation** loads the [Milestone 5 benchmark](evaluation/REPORT.md) and keeps the [Milestone 3 pilot](EVALUATION.md) separate. Both pilot SVM runs had a citation issue.
 - **About** explains the retrieval pipeline, limitations, documentation and license.
 
 Navigation, filters and evidence expansion never initiate generation. A full browser refresh starts a new Streamlit session. There is no persistent question history.
@@ -52,6 +52,44 @@ Free developer access is subject to [NVIDIA's terms and availability](https://do
 [Retrieval and interface tests](tests/test_app.py) cover eight example questions, ranking, citations and empty states. [Generation tests](tests/test_llm.py) intercept SDK HTTP requests and simulate success, insufficient evidence, invalid output, missing credentials, network failures, rate limits and reruns. No live API key or credits are required.
 
 [Workspace tests](tests/test_workspace.py) check example selection, clearing, navigation, citation links, escaped output, documentation filters and evaluation totals with mocked generation.
+
+## Reproduce the benchmark
+
+With the dependencies installed and the environment active, run the full offline comparison from the repository root.
+
+```powershell
+python -m evaluation.run_benchmark
+```
+
+No key, network connection or GPU is required. The runner validates [50 synthetic questions](evaluation/benchmark.json) with manually assigned passage titles, compares default unigram TF-IDF against the unchanged application retriever on the same titles and texts, then writes [ranked IDs](evaluation/results/retrieval_results.json), [aggregate metrics](evaluation/results/benchmark_summary.json) and a [report](evaluation/REPORT.md). The dashboard only reads saved results. Repeated runs should reproduce ranks with the same inputs and packages. Timings and run dates vary.
+
+### Recorded v1.0 run · 22 December 2026
+
+Binary relevance was macro-averaged across 40 answerable questions in six ML categories. Precision always divides by three, including missing slots. Hit@3 needs one relevant result. Recall@3 measures the fraction of labeled sources found for each question.
+
+| Measure | Baseline | Current |
+|---|---:|---:|
+| Hit@1 | 57.50% | 75.00% |
+| Hit@3 | 92.50% | 90.00% |
+| Precision@3 | 38.33% | 39.17% |
+| Recall@3 | 87.50% | 87.50% |
+| MRR@3 | 0.7333 | 0.8250 |
+| nDCG@3 | 0.7504 | 0.8289 |
+| Mean / median / P95 (ms) | 0.3730 / 0.3510 / 0.5249 | 0.3958 / 0.3806 / 0.5451 |
+
+The current configuration ranked a relevant passage first seven more times but found one fewer top-three hit. It rejected 5 of 10 unrelated prompts versus zero for baseline. It incorrectly rejected one answerable question about distance and units. Timing covers 20 warmed passes per system, excluding index construction and generation. These small corpus-specific samples measure retrieval only. Lexical collisions and sparse wording remain limitations.
+
+### Optional generation review
+
+Only after explicit approval, `python -m evaluation.run_benchmark --live` runs the [fixed sample and SVM regression check](evaluation/LIVE.md) once, with a 10-request ceiling including failures. Keep the private lock and review artifacts out of Git. After human review, `python -m evaluation.live` refreshes aggregate results offline. Valid citation IDs do not prove semantic support.
+
+The approved Milestone 5 batch returned 10 schema-valid responses in 10 attempts with mean attempt time 1.915 s. All 20 citation IDs were in range. Preliminary assistant review found support for 18 of 20 claims, including six of six on the SVM check. Human review remains pending. Two unrelated questions were rejected by the model after passing retrieval. A third abstention reflected missing evidence for an answerable question.
+
+### Suggested résumé bullets
+
+- Built a reproducible TF-IDF benchmark with 50 manually labeled synthetic queries covering six ML categories and 10 unrelated prompts.
+- Compared two retrieval configurations on 40 answerable questions, measuring 75.0% versus 57.5% Hit@1 and documenting a 2.5-point decline in Hit@3.
+- Profiled 800 warmed searches per configuration and measured 0.545 ms P95 retrieval latency for the 18-passage ModelLens index on the benchmark machine.
 
 ## Attribution
 

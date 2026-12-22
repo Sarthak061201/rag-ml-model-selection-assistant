@@ -1,0 +1,545 @@
+[
+  {
+    "id": "C01",
+    "question": "Can logistic regression sort support tickets into four queues?",
+    "category": "Classification",
+    "relevant": [
+      "Logistic regression"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Multiclass classification is supported."
+  },
+  {
+    "id": "C02",
+    "question": "I need a classifier I can sketch as a few if-then rules. Any ideas?",
+    "category": "Classification",
+    "relevant": [
+      "Decision trees"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "A shallow tree gives inspectable decisions."
+  },
+  {
+    "id": "C03",
+    "question": "My text classifier has 200 rows but thousands of columns. Is a kernel method reasonable?",
+    "category": "Classification",
+    "relevant": [
+      "Support vector machines"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "SVM guidance addresses many dimensions and few observations."
+  },
+  {
+    "id": "C04",
+    "question": "Should I replace a single decision tree with a forest for interacting predictors?",
+    "category": "Classification",
+    "relevant": [
+      "Decision trees",
+      "Random forest"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Compare a tree with an ensemble and its interaction benefits."
+  },
+  {
+    "id": "C05",
+    "question": "Can a label be decided by voting among similar training records?",
+    "category": "Classification",
+    "relevant": [
+      "K-nearest neighbors"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Nearest neighbors votes on classes."
+  },
+  {
+    "id": "C06",
+    "question": "Which classifiers here can return probabilities for a subscription renewal?",
+    "category": "Classification",
+    "relevant": [
+      "Logistic regression",
+      "Random forest"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Both summaries explicitly discuss class probabilities."
+  },
+  {
+    "id": "C07",
+    "question": "When does a nonlinear SVC become expensive, and what should I tune?",
+    "category": "Classification",
+    "relevant": [
+      "Support vector machines"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Kernel cost and C tuning are documented."
+  },
+  {
+    "id": "C08",
+    "question": "My tree memorizes the training labels. How can I simplify it?",
+    "category": "Classification",
+    "relevant": [
+      "Decision trees"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Depth and leaf constraints reduce overfitting."
+  },
+  {
+    "id": "R01",
+    "question": "Sales climb roughly in a straight line with advertising spend. Where do I start?",
+    "category": "Regression",
+    "relevant": [
+      "Linear regression"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Linear regression fits a continuous linear relationship."
+  },
+  {
+    "id": "R02",
+    "question": "Why do my least squares coefficients jump around when input columns are correlated?",
+    "category": "Regression",
+    "relevant": [
+      "Linear regression"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Collinearity makes individual coefficients unstable."
+  },
+  {
+    "id": "R03",
+    "question": "Can a decision tree estimate rental costs instead of assigning labels?",
+    "category": "Regression",
+    "relevant": [
+      "Decision trees"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Trees can produce continuous values."
+  },
+  {
+    "id": "R04",
+    "question": "How does RandomForestRegressor turn individual estimates into one forecast?",
+    "category": "Regression",
+    "relevant": [
+      "Random forest"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "It averages predictions across trees."
+  },
+  {
+    "id": "R05",
+    "question": "Could I estimate a used bike price from nearby examples and favor closer ones?",
+    "category": "Regression",
+    "relevant": [
+      "K-nearest neighbors"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Distance weighting supports local numeric estimation."
+  },
+  {
+    "id": "R06",
+    "question": "Which tree methods could predict electricity demand, and how do I limit their depth?",
+    "category": "Regression",
+    "relevant": [
+      "Decision trees",
+      "Random forest"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Single trees and forests both support numeric targets and depth limits."
+  },
+  {
+    "id": "R07",
+    "question": "What loss does ordinary linear regression minimize and how does that relate to MSE?",
+    "category": "Regression",
+    "relevant": [
+      "Linear regression",
+      "Regression metrics"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Compare summed squared residuals with their mean."
+  },
+  {
+    "id": "M01",
+    "question": "Of the messages flagged as junk, what fraction really are junk?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "Precision"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Precision conditions on predicted positives."
+  },
+  {
+    "id": "M02",
+    "question": "What score tells me how many actual defects my detector caught?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "Recall"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Recall measures detected positives relative to actual positives."
+  },
+  {
+    "id": "M03",
+    "question": "Is there a single score that falls when either precision or recall is poor?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "F1-score"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "F1 combines both through a harmonic mean."
+  },
+  {
+    "id": "M04",
+    "question": "How can I summarize the proportion of labels I got right overall?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "Accuracy"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Accuracy measures overall correctness."
+  },
+  {
+    "id": "M05",
+    "question": "Should a huge delivery-time error hurt more under MAE or MSE?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "Regression metrics"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Squaring emphasizes large residuals."
+  },
+  {
+    "id": "M06",
+    "question": "I predict temperatures and want average error magnitude in degrees. Which metric fits?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "Regression metrics"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "MAE preserves the original unit."
+  },
+  {
+    "id": "M07",
+    "question": "How do I track both bogus alerts and missed events separately?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "Precision",
+      "Recall"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Precision and recall expose different errors."
+  },
+  {
+    "id": "M08",
+    "question": "For multiclass scores, how does macro F1 differ from balanced accuracy?",
+    "category": "Evaluation metrics",
+    "relevant": [
+      "F1-score",
+      "Balanced accuracy"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Both average across classes but average different quantities."
+  },
+  {
+    "id": "P01",
+    "question": "My product colors have no natural order. How should I encode them?",
+    "category": "Preprocessing",
+    "relevant": [
+      "Categorical features"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Indicator columns avoid arbitrary ordering."
+  },
+  {
+    "id": "P02",
+    "question": "Can OneHotEncoder cope with a brand it never saw during fitting?",
+    "category": "Preprocessing",
+    "relevant": [
+      "Categorical features"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Unknown categories can be ignored."
+  },
+  {
+    "id": "P03",
+    "question": "Why would income in dollars dominate distances compared with age in years?",
+    "category": "Preprocessing",
+    "relevant": [
+      "Feature scaling"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Different feature scales affect distance."
+  },
+  {
+    "id": "P04",
+    "question": "How can I standardize a sparse matrix without making it dense?",
+    "category": "Preprocessing",
+    "relevant": [
+      "Feature scaling"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Avoid centering sparse inputs."
+  },
+  {
+    "id": "P05",
+    "question": "Where should StandardScaler be fitted when validating a pipeline?",
+    "category": "Preprocessing",
+    "relevant": [
+      "Preprocessing pipeline",
+      "Feature scaling"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Explain scaling and fitting inside each training fold."
+  },
+  {
+    "id": "P06",
+    "question": "Do trees need the same feature rescaling as a support vector classifier?",
+    "category": "Preprocessing",
+    "relevant": [
+      "Decision trees",
+      "Support vector machines"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "The two model families have different scaling needs."
+  },
+  {
+    "id": "P07",
+    "question": "Will changing kilometers to meters change which neighbors KNN finds?",
+    "category": "Preprocessing",
+    "relevant": [
+      "K-nearest neighbors",
+      "Feature scaling"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "KNN depends on proximity and scaling affects distances."
+  },
+  {
+    "id": "V01",
+    "question": "What happens to the held-out portion in each round of k-fold?",
+    "category": "Cross-validation",
+    "relevant": [
+      "Cross-validation"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Each fold serves as validation once."
+  },
+  {
+    "id": "V02",
+    "question": "Is it fair to compare candidates using different train/test partitions?",
+    "category": "Cross-validation",
+    "relevant": [
+      "Cross-validation"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Model comparisons should share splits."
+  },
+  {
+    "id": "V03",
+    "question": "How can I keep the mix of labels similar across my folds?",
+    "category": "Cross-validation",
+    "relevant": [
+      "Stratified cross-validation"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Stratification preserves class proportions approximately."
+  },
+  {
+    "id": "V04",
+    "question": "I transformed the entire dataset before splitting. How do I avoid leakage during evaluation?",
+    "category": "Cross-validation",
+    "relevant": [
+      "Cross-validation",
+      "Preprocessing pipeline"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Use held-out folds and fit transformations on training portions."
+  },
+  {
+    "id": "V05",
+    "question": "Only three rows carry the smallest label. Can every validation fold contain one in five-fold CV?",
+    "category": "Cross-validation",
+    "relevant": [
+      "Stratified cross-validation"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "The smallest class bounds the feasible split count."
+  },
+  {
+    "id": "I01",
+    "question": "Almost all parts pass inspection. What could hide behind excellent accuracy and what alternative treats both classes equally?",
+    "category": "Class imbalance",
+    "relevant": [
+      "Accuracy",
+      "Balanced accuracy"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Majority predictions can mask errors and balanced accuracy weights classes equally."
+  },
+  {
+    "id": "I02",
+    "question": "How is class_weight balanced calculated for labels with unequal frequencies?",
+    "category": "Class imbalance",
+    "relevant": [
+      "Class imbalance"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "The weighting formula depends inversely on frequency."
+  },
+  {
+    "id": "I03",
+    "question": "Can I give scarce training labels extra influence without duplicating rows?",
+    "category": "Class imbalance",
+    "relevant": [
+      "Class imbalance"
+    ],
+    "behavior": "answer",
+    "difficulty": "beginner",
+    "explanation": "Supported classifiers can upweight rare classes."
+  },
+  {
+    "id": "I04",
+    "question": "For a rare outcome, how can I adjust both training weights and validation splits?",
+    "category": "Class imbalance",
+    "relevant": [
+      "Stratified cross-validation",
+      "Class imbalance"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Combine weighting with stratified folds."
+  },
+  {
+    "id": "I05",
+    "question": "What should I report for the minority class alongside a score averaging sensitivity and specificity?",
+    "category": "Class imbalance",
+    "relevant": [
+      "Recall",
+      "Balanced accuracy"
+    ],
+    "behavior": "answer",
+    "difficulty": "intermediate",
+    "explanation": "Report minority recall and balanced accuracy."
+  },
+  {
+    "id": "O01",
+    "question": "Which ocean surrounds the Maldives?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "beginner",
+    "explanation": "Geography is outside the corpus."
+  },
+  {
+    "id": "O02",
+    "question": "How long should sourdough ferment overnight?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "beginner",
+    "explanation": "Baking is unrelated to ML."
+  },
+  {
+    "id": "O03",
+    "question": "How is a cricket team's net run rate calculated?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "intermediate",
+    "explanation": "Sports scoring is unrelated to evaluation metrics."
+  },
+  {
+    "id": "O04",
+    "question": "Who directed the movie Random Forest of Dreams?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "beginner",
+    "explanation": "A film title is not an ensemble question."
+  },
+  {
+    "id": "O05",
+    "question": "How many moons orbit Mars?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "beginner",
+    "explanation": "Astronomy is out of scope."
+  },
+  {
+    "id": "O06",
+    "question": "How do I center a div with CSS flexbox?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "intermediate",
+    "explanation": "CSS layout is not model selection."
+  },
+  {
+    "id": "O07",
+    "question": "Write a SQL query to average sales by city.",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "intermediate",
+    "explanation": "Database aggregation is outside scope."
+  },
+  {
+    "id": "O08",
+    "question": "Which train should I take from London to Oxford?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "beginner",
+    "explanation": "Train refers to transportation."
+  },
+  {
+    "id": "O09",
+    "question": "How do I tune a guitar for a live performance?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "intermediate",
+    "explanation": "Instrument tuning is unrelated to ML."
+  },
+  {
+    "id": "O10",
+    "question": "What is the best way to split a restaurant bill equally?",
+    "category": "Out of scope",
+    "relevant": [],
+    "behavior": "reject",
+    "difficulty": "beginner",
+    "explanation": "Splitting expenses is not validation."
+  }
+]

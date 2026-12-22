@@ -1,0 +1,192 @@
+{
+  "baseline": {
+    "build_ms": 1.803900000595604,
+    "metrics": {
+      "Hit@1": 0.575,
+      "Hit@3": 0.925,
+      "Precision@3": 0.3833333333333333,
+      "Recall@3": 0.875,
+      "MRR@3": 0.7333333333333333,
+      "nDCG@3": 0.7504452340109873
+    },
+    "categories": {
+      "Classification": {
+        "Hit@1": 0.75,
+        "Hit@3": 1,
+        "Precision@3": 0.41666666666666663,
+        "Recall@3": 1.0,
+        "MRR@3": 0.8541666666666666,
+        "nDCG@3": 0.8913662191964322
+      },
+      "Regression": {
+        "Hit@1": 0.7142857142857143,
+        "Hit@3": 0.8571428571428571,
+        "Precision@3": 0.38095238095238093,
+        "Recall@3": 0.8571428571428571,
+        "MRR@3": 0.7619047619047619,
+        "nDCG@3": 0.7742458270211696
+      },
+      "Evaluation metrics": {
+        "Hit@1": 0.5,
+        "Hit@3": 0.875,
+        "Precision@3": 0.3333333333333333,
+        "Recall@3": 0.8125,
+        "MRR@3": 0.6875,
+        "nDCG@3": 0.7060890392971821
+      },
+      "Preprocessing": {
+        "Hit@1": 0.42857142857142855,
+        "Hit@3": 1,
+        "Precision@3": 0.47619047619047616,
+        "Recall@3": 1.0,
+        "MRR@3": 0.6904761904761905,
+        "nDCG@3": 0.770398465816339
+      },
+      "Cross-validation": {
+        "Hit@1": 0.6,
+        "Hit@3": 1,
+        "Precision@3": 0.3333333333333333,
+        "Recall@3": 0.9,
+        "MRR@3": 0.8,
+        "nDCG@3": 0.7750013399816746
+      },
+      "Class imbalance": {
+        "Hit@1": 0.4,
+        "Hit@3": 0.8,
+        "Precision@3": 0.3333333333333333,
+        "Recall@3": 0.6,
+        "MRR@3": 0.5666666666666667,
+        "nDCG@3": 0.510130108543929
+      }
+    },
+    "latency_ms": {
+      "mean": 0.3729897499999879,
+      "median": 0.3509999996822444,
+      "p95": 0.5248999996183557
+    },
+    "scope": {
+      "correct_rejection": 0.0,
+      "false_acceptance": 1.0,
+      "incorrect_rejection": 0.0
+    }
+  },
+  "current": {
+    "build_ms": 2.754600000116625,
+    "metrics": {
+      "Hit@1": 0.75,
+      "Hit@3": 0.9,
+      "Precision@3": 0.39166666666666666,
+      "Recall@3": 0.875,
+      "MRR@3": 0.825,
+      "nDCG@3": 0.8288662191964322
+    },
+    "categories": {
+      "Classification": {
+        "Hit@1": 0.75,
+        "Hit@3": 1,
+        "Precision@3": 0.41666666666666663,
+        "Recall@3": 1.0,
+        "MRR@3": 0.875,
+        "nDCG@3": 0.9077324383928644
+      },
+      "Regression": {
+        "Hit@1": 0.8571428571428571,
+        "Hit@3": 1,
+        "Precision@3": 0.42857142857142855,
+        "Recall@3": 1.0,
+        "MRR@3": 0.9285714285714286,
+        "nDCG@3": 0.9472756790816368
+      },
+      "Evaluation metrics": {
+        "Hit@1": 0.625,
+        "Hit@3": 0.75,
+        "Precision@3": 0.3333333333333333,
+        "Recall@3": 0.75,
+        "MRR@3": 0.6875,
+        "nDCG@3": 0.7038662191964322
+      },
+      "Preprocessing": {
+        "Hit@1": 0.8571428571428571,
+        "Hit@3": 0.8571428571428571,
+        "Precision@3": 0.42857142857142855,
+        "Recall@3": 0.8571428571428571,
+        "MRR@3": 0.8571428571428571,
+        "nDCG@3": 0.8571428571428571
+      },
+      "Cross-validation": {
+        "Hit@1": 0.8,
+        "Hit@3": 1,
+        "Precision@3": 0.39999999999999997,
+        "Recall@3": 1.0,
+        "MRR@3": 0.9,
+        "nDCG@3": 0.9261859507142916
+      },
+      "Class imbalance": {
+        "Hit@1": 0.6,
+        "Hit@3": 0.8,
+        "Precision@3": 0.3333333333333333,
+        "Recall@3": 0.6,
+        "MRR@3": 0.7,
+        "nDCG@3": 0.6
+      }
+    },
+    "latency_ms": {
+      "mean": 0.3957846250250441,
+      "median": 0.3805500005000795,
+      "p95": 0.5451000006360118
+    },
+    "scope": {
+      "correct_rejection": 0.5,
+      "false_acceptance": 0.5,
+      "incorrect_rejection": 0.025
+    }
+  },
+  "delta": {
+    "metrics": {
+      "Hit@1": 0.17500000000000004,
+      "Hit@3": -0.025000000000000022,
+      "Precision@3": 0.00833333333333336,
+      "Recall@3": 0.0,
+      "MRR@3": 0.09166666666666667,
+      "nDCG@3": 0.07842098518544494
+    },
+    "latency_ms": {
+      "mean": 0.02279487502505617,
+      "median": 0.029550000817835098,
+      "p95": 0.020200001017656177
+    },
+    "scope": {
+      "correct_rejection": 0.5,
+      "false_acceptance": -0.5,
+      "incorrect_rejection": 0.025
+    }
+  },
+  "meta": {
+    "version": "1.0",
+    "date_utc": "2026-12-22",
+    "distribution": {
+      "Classification": 8,
+      "Regression": 7,
+      "Evaluation metrics": 8,
+      "Preprocessing": 7,
+      "Cross-validation": 5,
+      "Class imbalance": 5,
+      "Out of scope": 10
+    },
+    "repeats": 20,
+    "python": "3.14.2",
+    "packages": {
+      "numpy": "2.4.2",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "openai": "2.54.0",
+      "pydantic": "2.14.4",
+      "streamlit": "1.68.0"
+    },
+    "hashes": {
+      "benchmark.json": "156bec5211965801e2bfdc48143dd25b0eab3092c349da0fac12723e5440fa83",
+      "passages.json": "8c446d40e34587efa048960714c4eaeb0431ffe3f5ea053a6b9480697f6dd5c7",
+      "retrieval.py": "4e643d17c28f2ff783475a16e5c0cd25ba0052cb1aca4bd532cfb2c6e294172d"
+    }
+  }
+}

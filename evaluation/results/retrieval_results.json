@@ -1,0 +1,605 @@
+[
+  {
+    "id": "C01",
+    "baseline": [
+      "Logistic regression",
+      "Support vector machines",
+      "Regression metrics"
+    ],
+    "current": [
+      "Logistic regression",
+      "Support vector machines",
+      "Linear regression"
+    ]
+  },
+  {
+    "id": "C02",
+    "baseline": [
+      "Decision trees",
+      "Support vector machines",
+      "Categorical features"
+    ],
+    "current": [
+      "Decision trees",
+      "Logistic regression",
+      "Class imbalance"
+    ]
+  },
+  {
+    "id": "C03",
+    "baseline": [
+      "Cross-validation",
+      "Class imbalance",
+      "Support vector machines"
+    ],
+    "current": [
+      "Support vector machines",
+      "Categorical features",
+      "Logistic regression"
+    ]
+  },
+  {
+    "id": "C04",
+    "baseline": [
+      "Random forest",
+      "Decision trees",
+      "Support vector machines"
+    ],
+    "current": [
+      "Random forest",
+      "Decision trees",
+      "Logistic regression"
+    ]
+  },
+  {
+    "id": "C05",
+    "baseline": [
+      "K-nearest neighbors",
+      "Support vector machines",
+      "Preprocessing pipeline"
+    ],
+    "current": [
+      "Preprocessing pipeline",
+      "K-nearest neighbors",
+      "Categorical features"
+    ]
+  },
+  {
+    "id": "C06",
+    "baseline": [
+      "Logistic regression",
+      "Random forest",
+      "Support vector machines"
+    ],
+    "current": [
+      "Logistic regression",
+      "Random forest"
+    ]
+  },
+  {
+    "id": "C07",
+    "baseline": [
+      "Support vector machines",
+      "Feature scaling",
+      "Linear regression"
+    ],
+    "current": [
+      "Support vector machines",
+      "Decision trees",
+      "Random forest"
+    ]
+  },
+  {
+    "id": "C08",
+    "baseline": [
+      "Random forest",
+      "Decision trees",
+      "Precision"
+    ],
+    "current": [
+      "Preprocessing pipeline",
+      "Decision trees",
+      "Random forest"
+    ]
+  },
+  {
+    "id": "R01",
+    "baseline": [
+      "Support vector machines",
+      "Class imbalance",
+      "Stratified cross-validation"
+    ],
+    "current": [
+      "Linear regression"
+    ]
+  },
+  {
+    "id": "R02",
+    "baseline": [
+      "Linear regression",
+      "Precision",
+      "Feature scaling"
+    ],
+    "current": [
+      "Linear regression",
+      "Feature scaling",
+      "Categorical features"
+    ]
+  },
+  {
+    "id": "R03",
+    "baseline": [
+      "Decision trees",
+      "Random forest",
+      "Categorical features"
+    ],
+    "current": [
+      "Decision trees",
+      "Random forest",
+      "Categorical features"
+    ]
+  },
+  {
+    "id": "R04",
+    "baseline": [
+      "Precision",
+      "Linear regression",
+      "Random forest"
+    ],
+    "current": [
+      "Linear regression",
+      "Random forest"
+    ]
+  },
+  {
+    "id": "R05",
+    "baseline": [
+      "K-nearest neighbors",
+      "Accuracy",
+      "Preprocessing pipeline"
+    ],
+    "current": [
+      "K-nearest neighbors",
+      "Accuracy"
+    ]
+  },
+  {
+    "id": "R06",
+    "baseline": [
+      "Random forest",
+      "Decision trees",
+      "Linear regression"
+    ],
+    "current": [
+      "Random forest",
+      "Decision trees",
+      "Linear regression"
+    ]
+  },
+  {
+    "id": "R07",
+    "baseline": [
+      "Linear regression",
+      "Logistic regression",
+      "Regression metrics"
+    ],
+    "current": [
+      "Linear regression",
+      "Regression metrics",
+      "Categorical features"
+    ]
+  },
+  {
+    "id": "M01",
+    "baseline": [
+      "Precision",
+      "Accuracy",
+      "F1-score"
+    ],
+    "current": [
+      "Accuracy"
+    ]
+  },
+  {
+    "id": "M02",
+    "baseline": [
+      "Precision",
+      "Recall",
+      "F1-score"
+    ],
+    "current": [
+      "F1-score",
+      "Recall"
+    ]
+  },
+  {
+    "id": "M03",
+    "baseline": [
+      "Recall",
+      "F1-score",
+      "Precision"
+    ],
+    "current": [
+      "F1-score",
+      "Recall",
+      "Precision"
+    ]
+  },
+  {
+    "id": "M04",
+    "baseline": [
+      "Linear regression",
+      "Stratified cross-validation",
+      "F1-score"
+    ],
+    "current": [
+      "Stratified cross-validation",
+      "Balanced accuracy",
+      "Class imbalance"
+    ]
+  },
+  {
+    "id": "M05",
+    "baseline": [
+      "Regression metrics",
+      "K-nearest neighbors",
+      "Decision trees"
+    ],
+    "current": [
+      "Regression metrics"
+    ]
+  },
+  {
+    "id": "M06",
+    "baseline": [
+      "Regression metrics",
+      "Linear regression",
+      "Preprocessing pipeline"
+    ],
+    "current": [
+      "Regression metrics",
+      "Linear regression",
+      "Preprocessing pipeline"
+    ]
+  },
+  {
+    "id": "M07",
+    "baseline": [
+      "Balanced accuracy",
+      "Precision",
+      "Preprocessing pipeline"
+    ],
+    "current": [
+      "Precision",
+      "Recall",
+      "Balanced accuracy"
+    ]
+  },
+  {
+    "id": "M08",
+    "baseline": [
+      "F1-score",
+      "Balanced accuracy",
+      "Accuracy"
+    ],
+    "current": [
+      "F1-score",
+      "Balanced accuracy",
+      "Accuracy"
+    ]
+  },
+  {
+    "id": "P01",
+    "baseline": [
+      "Precision",
+      "Categorical features",
+      "Preprocessing pipeline"
+    ],
+    "current": [
+      "Categorical features",
+      "Class imbalance"
+    ]
+  },
+  {
+    "id": "P02",
+    "baseline": [
+      "Support vector machines",
+      "Categorical features",
+      "Balanced accuracy"
+    ],
+    "current": [
+      "Categorical features"
+    ]
+  },
+  {
+    "id": "P03",
+    "baseline": [
+      "Class imbalance",
+      "Support vector machines",
+      "Feature scaling"
+    ],
+    "current": []
+  },
+  {
+    "id": "P04",
+    "baseline": [
+      "Balanced accuracy",
+      "Feature scaling",
+      "Precision"
+    ],
+    "current": [
+      "Feature scaling",
+      "Balanced accuracy",
+      "Support vector machines"
+    ]
+  },
+  {
+    "id": "P05",
+    "baseline": [
+      "Preprocessing pipeline",
+      "Feature scaling",
+      "Support vector machines"
+    ],
+    "current": [
+      "Preprocessing pipeline",
+      "Feature scaling"
+    ]
+  },
+  {
+    "id": "P06",
+    "baseline": [
+      "Decision trees",
+      "Support vector machines",
+      "Class imbalance"
+    ],
+    "current": [
+      "Support vector machines",
+      "Decision trees",
+      "Random forest"
+    ]
+  },
+  {
+    "id": "P07",
+    "baseline": [
+      "K-nearest neighbors",
+      "Feature scaling",
+      "Decision trees"
+    ],
+    "current": [
+      "K-nearest neighbors",
+      "Feature scaling"
+    ]
+  },
+  {
+    "id": "V01",
+    "baseline": [
+      "Cross-validation",
+      "Preprocessing pipeline",
+      "Class imbalance"
+    ],
+    "current": [
+      "Cross-validation",
+      "Stratified cross-validation",
+      "Preprocessing pipeline"
+    ]
+  },
+  {
+    "id": "V02",
+    "baseline": [
+      "Feature scaling",
+      "Cross-validation",
+      "Linear regression"
+    ],
+    "current": [
+      "Cross-validation",
+      "Feature scaling",
+      "Preprocessing pipeline"
+    ]
+  },
+  {
+    "id": "V03",
+    "baseline": [
+      "Stratified cross-validation",
+      "Linear regression",
+      "F1-score"
+    ],
+    "current": [
+      "Stratified cross-validation",
+      "K-nearest neighbors",
+      "Balanced accuracy"
+    ]
+  },
+  {
+    "id": "V04",
+    "baseline": [
+      "Cross-validation",
+      "Regression metrics",
+      "Precision"
+    ],
+    "current": [
+      "Cross-validation",
+      "Preprocessing pipeline",
+      "Balanced accuracy"
+    ]
+  },
+  {
+    "id": "V05",
+    "baseline": [
+      "Cross-validation",
+      "Stratified cross-validation",
+      "Preprocessing pipeline"
+    ],
+    "current": [
+      "Cross-validation",
+      "Stratified cross-validation",
+      "Preprocessing pipeline"
+    ]
+  },
+  {
+    "id": "I01",
+    "baseline": [
+      "Balanced accuracy",
+      "Accuracy",
+      "F1-score"
+    ],
+    "current": [
+      "Accuracy",
+      "Balanced accuracy",
+      "F1-score"
+    ]
+  },
+  {
+    "id": "I02",
+    "baseline": [
+      "Stratified cross-validation",
+      "Class imbalance",
+      "Support vector machines"
+    ],
+    "current": [
+      "Class imbalance",
+      "Balanced accuracy",
+      "Stratified cross-validation"
+    ]
+  },
+  {
+    "id": "I03",
+    "baseline": [
+      "K-nearest neighbors",
+      "Preprocessing pipeline",
+      "Stratified cross-validation"
+    ],
+    "current": [
+      "Preprocessing pipeline",
+      "K-nearest neighbors",
+      "Stratified cross-validation"
+    ]
+  },
+  {
+    "id": "I04",
+    "baseline": [
+      "Preprocessing pipeline",
+      "Cross-validation",
+      "Class imbalance"
+    ],
+    "current": [
+      "Preprocessing pipeline",
+      "Class imbalance",
+      "Cross-validation"
+    ]
+  },
+  {
+    "id": "I05",
+    "baseline": [
+      "Balanced accuracy",
+      "F1-score",
+      "Class imbalance"
+    ],
+    "current": [
+      "Balanced accuracy",
+      "F1-score",
+      "Class imbalance"
+    ]
+  },
+  {
+    "id": "O01",
+    "baseline": [
+      "Class imbalance",
+      "F1-score",
+      "Linear regression"
+    ],
+    "current": []
+  },
+  {
+    "id": "O02",
+    "baseline": [
+      "Precision"
+    ],
+    "current": []
+  },
+  {
+    "id": "O03",
+    "baseline": [
+      "Precision",
+      "Logistic regression",
+      "Linear regression"
+    ],
+    "current": []
+  },
+  {
+    "id": "O04",
+    "baseline": [
+      "Random forest",
+      "F1-score",
+      "Class imbalance"
+    ],
+    "current": [
+      "Random forest"
+    ]
+  },
+  {
+    "id": "O05",
+    "baseline": [
+      "Precision",
+      "Random forest",
+      "Support vector machines"
+    ],
+    "current": []
+  },
+  {
+    "id": "O06",
+    "baseline": [
+      "Support vector machines",
+      "Precision",
+      "Stratified cross-validation"
+    ],
+    "current": []
+  },
+  {
+    "id": "O07",
+    "baseline": [
+      "K-nearest neighbors",
+      "Categorical features",
+      "Decision trees"
+    ],
+    "current": [
+      "Categorical features",
+      "Linear regression",
+      "K-nearest neighbors"
+    ]
+  },
+  {
+    "id": "O08",
+    "baseline": [
+      "Cross-validation",
+      "Feature scaling",
+      "Decision trees"
+    ],
+    "current": [
+      "Cross-validation"
+    ]
+  },
+  {
+    "id": "O09",
+    "baseline": [
+      "Precision",
+      "Support vector machines",
+      "Logistic regression"
+    ],
+    "current": [
+      "Support vector machines"
+    ]
+  },
+  {
+    "id": "O10",
+    "baseline": [
+      "F1-score",
+      "Linear regression",
+      "Logistic regression"
+    ],
+    "current": [
+      "F1-score",
+      "Stratified cross-validation",
+      "Cross-validation"
+    ]
+  }
+]

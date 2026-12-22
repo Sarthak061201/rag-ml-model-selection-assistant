@@ -4,7 +4,7 @@ import json
 import re
 from typing import Literal
 
-from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
+from openai import APIConnectionError, APIStatusError, APITimeoutError, DefaultHttpxClient, OpenAI
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
@@ -44,7 +44,7 @@ URLs in text. Avoid brackets, markup and percentages. Never invent algorithms
 or report performance statistics."""
 
 
-def generate(question, passages, api_key):
+def generate(question, passages, api_key, *, audit=None):
     """Make at most one request. An empty list means insufficient evidence."""
     if not question.strip() or not passages:
         return []
@@ -56,7 +56,8 @@ def generate(question, passages, api_key):
         for i, p in enumerate(passages, 1)
     }
     try:
-        with OpenAI(api_key=api_key.strip(), base_url=BASE_URL,
+        options = {} if audit is None else {"http_client": DefaultHttpxClient(follow_redirects=False)}
+        with OpenAI(api_key=api_key.strip(), base_url=BASE_URL, **options,
                     timeout=45.0, max_retries=0) as client:
             response = client.chat.completions.create(
                 model=MODEL, stream=False, max_tokens=1000, temperature=0.2,
@@ -75,6 +76,8 @@ def generate(question, passages, api_key):
                     },
                 },
             )
+        if audit is not None:
+            audit["api_success"] = True
         choice = response.choices[0] if response.choices else None
         content = choice.message.content if choice else None
     except APITimeoutError:
@@ -104,6 +107,9 @@ def generate(question, passages, api_key):
     except ValidationError:
         raise RecommendationError("Could not validate the recommendation format.") from None
 
+    if audit is not None:
+        audit["schema_valid"] = True
+        audit["claims"] = [claim.model_dump() for claim in claims]
     if len(claims) > 8:
         raise RecommendationError("Too many recommendation claims.")
     supported = []
